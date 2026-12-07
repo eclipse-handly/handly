@@ -8,4 +8,5 @@ Bundle-Vendor: Eclipse Handly
 Fragment-Host: org.eclipse.handly.examples.basic.ui
 Bundle-RequiredExecutionEnvironment: JavaSE-17
 Require-Bundle: org.eclipse.handly.junit
-Import-Package: junit.framework
+Import-Package: junit.framework,
+ org.junit
