@@ -2,40 +2,43 @@ name: CI
 
 on: [push, pull_request]
 
+permissions:
+  contents: read
+
 jobs:
   build-latest-target:
     name: Build & Test (Latest Target)
 
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
 
     steps:
     - name: Check out source code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
     - name: Set up JDK
-      uses: actions/setup-java@v4
+      uses: actions/setup-java@v6
       with:
         java-version: |
           11
-          21
+          25
         distribution: 'temurin'
         cache: 'maven'
         cache-dependency-path: |
           **/pom.xml
           targets/latest/latest.target
     - name: Build and test
-      run: mvn verify -Dtycho.localArtifacts=ignore -B -V -Pbree-libs
+      run: xvfb-run mvn verify -Dtycho.localArtifacts=ignore -B -V -Pbree-libs
       working-directory: ./releng
 
   build-base-target:
     name: Build & Test (Base Target)
 
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
 
     steps:
     - name: Check out source code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
     - name: Set up JDK
-      uses: actions/setup-java@v4
+      uses: actions/setup-java@v6
       with:
         java-version: |
           11
@@ -46,5 +49,5 @@ jobs:
           **/pom.xml
           targets/base/base.target
     - name: Build and test
-      run: mvn verify -Dtycho.localArtifacts=ignore -Dtarget=base -B -V -Pbree-libs
+      run: xvfb-run mvn verify -Dtycho.localArtifacts=ignore -Dtarget=base -B -V -Pbree-libs
       working-directory: ./releng
